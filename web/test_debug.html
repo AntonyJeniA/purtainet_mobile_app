@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notification Debug Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        button {
+            padding: 15px 30px;
+            margin: 10px 5px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: #4CAF50;
+            color: white;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .status {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .granted { background: #d4edda; color: #155724; }
+        .denied { background: #f8d7da; color: #721c24; }
+        .default { background: #fff3cd; color: #856404; }
+        #log {
+            background: #f8f9fa;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+        .test-section {
+            border: 2px solid #ddd;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .test-section h3 {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔔 Notification Debug Test</h1>
+        
+        <div id="status" class="status default">
+            Permission: <span id="permission">Checking...</span>
+        </div>
+
+        <div class="test-section">
+            <h3>1. Request Permission</h3>
+            <button onclick="requestPermission()">🔓 Request Permission</button>
+        </div>
+
+        <div class="test-section">
+            <h3>2. Test Notifications (Tab Active)</h3>
+            <p>Click these while looking at this tab:</p>
+            <button onclick="showSimpleNotification()">🔔 Simple Notification</button>
+            <button onclick="showRequireInteraction()">⚠️ Require Interaction</button>
+            <button onclick="showWithSound()">🔊 With Sound</button>
+        </div>
+
+        <div class="test-section">
+            <h3>3. Test Notifications (Tab Inactive)</h3>
+            <p>Click button, then switch to another tab/window:</p>
+            <button onclick="showDelayedNotification()">⏰ Delayed (5 seconds)</button>
+        </div>
+
+        <div class="test-section">
+            <h3>4. Test Multiple Notifications</h3>
+            <button onclick="showMultipleNotifications()">📢 Show 3 Notifications</button>
+        </div>
+
+        <div id="log"></div>
+    </div>
+
+    <script>
+        const logDiv = document.getElementById('log');
+        const statusDiv = document.getElementById('status');
+        const permissionSpan = document.getElementById('permission');
+
+        function log(message) {
+            const timestamp = new Date().toLocaleTimeString();
+            const tabState = document.visibilityState;
+            logDiv.textContent += `[${timestamp}] [Tab: ${tabState}] ${message}\n`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+            console.log(message);
+        }
+
+        function updateStatus() {
+            if (!('Notification' in window)) {
+                permissionSpan.textContent = 'Not Supported';
+                statusDiv.className = 'status denied';
+                log('❌ Notifications NOT supported');
+                return;
+            }
+
+            const permission = Notification.permission;
+            permissionSpan.textContent = permission;
+            
+            if (permission === 'granted') {
+                statusDiv.className = 'status granted';
+                log('✅ Permission: GRANTED');
+            } else if (permission === 'denied') {
+                statusDiv.className = 'status denied';
+                log('❌ Permission: DENIED');
+            } else {
+                statusDiv.className = 'status default';
+                log('⚠️ Permission: NOT REQUESTED');
+            }
+        }
+
+        async function requestPermission() {
+            log('🔓 Requesting permission...');
+            const permission = await Notification.requestPermission();
+            log(`📋 Result: ${permission}`);
+            updateStatus();
+        }
+
+        function showSimpleNotification() {
+            if (Notification.permission !== 'granted') {
+                alert('Please grant permission first!');
+                return;
+            }
+
+            log('🔔 Creating SIMPLE notification...');
+            const notification = new Notification('Simple Notification', {
+                body: 'This is a simple notification',
+                icon: '/favicon.ico'
+            });
+
+            notification.onshow = () => log('✅ Simple notification SHOWN');
+            notification.onerror = () => log('❌ Simple notification ERROR');
+            notification.onclick = () => {
+                log('👆 Simple notification CLICKED');
+                window.focus();
+                notification.close();
+            };
+
+            setTimeout(() => notification.close(), 5000);
+        }
+
+        function showRequireInteraction() {
+            if (Notification.permission !== 'granted') {
+                alert('Please grant permission first!');
+                return;
+            }
+
+            log('⚠️ Creating REQUIRE INTERACTION notification...');
+            const notification = new Notification('Require Interaction', {
+                body: 'This notification requires interaction (stays until clicked)',
+                icon: '/favicon.ico',
+                requireInteraction: true,
+                tag: 'require_' + Date.now()
+            });
+
+            notification.onshow = () => log('✅ RequireInteraction notification SHOWN');
+            notification.onerror = () => log('❌ RequireInteraction notification ERROR');
+            notification.onclick = () => {
+                log('👆 RequireInteraction notification CLICKED');
+                window.focus();
+                notification.close();
+            };
+        }
+
+        function showWithSound() {
+            if (Notification.permission !== 'granted') {
+                alert('Please grant permission first!');
+                return;
+            }
+
+            log('🔊 Creating notification WITH SOUND...');
+            const notification = new Notification('Notification with Sound', {
+                body: 'This notification should play a sound',
+                icon: '/favicon.ico',
+                silent: false,
+                requireInteraction: true,
+                tag: 'sound_' + Date.now()
+            });
+
+            notification.onshow = () => log('✅ Sound notification SHOWN');
+            notification.onerror = () => log('❌ Sound notification ERROR');
+            notification.onclick = () => {
+                log('👆 Sound notification CLICKED');
+                window.focus();
+                notification.close();
+            };
+        }
+
+        function showDelayedNotification() {
+            if (Notification.permission !== 'granted') {
+                alert('Please grant permission first!');
+                return;
+            }
+
+            log('⏰ Delayed notification scheduled in 5 seconds...');
+            log('👉 SWITCH TO ANOTHER TAB NOW!');
+
+            setTimeout(() => {
+                log('🔔 Creating DELAYED notification NOW...');
+                const notification = new Notification('Delayed Notification', {
+                    body: 'This notification was delayed by 5 seconds. Were you in another tab?',
+                    icon: '/favicon.ico',
+                    requireInteraction: true,
+                    tag: 'delayed_' + Date.now()
+                });
+
+                notification.onshow = () => log('✅ Delayed notification SHOWN');
+                notification.onerror = () => log('❌ Delayed notification ERROR');
+                notification.onclick = () => {
+                    log('👆 Delayed notification CLICKED');
+                    window.focus();
+                    notification.close();
+                };
+            }, 5000);
+        }
+
+        function showMultipleNotifications() {
+            if (Notification.permission !== 'granted') {
+                alert('Please grant permission first!');
+                return;
+            }
+
+            log('📢 Creating 3 notifications...');
+
+            for (let i = 1; i <= 3; i++) {
+                setTimeout(() => {
+                    const notification = new Notification(`Notification ${i}`, {
+                        body: `This is notification number ${i} of 3`,
+                        icon: '/favicon.ico',
+                        tag: 'multi_' + i + '_' + Date.now(),
+                        requireInteraction: true
+                    });
+
+                    notification.onshow = () => log(`✅ Notification ${i} SHOWN`);
+                    notification.onerror = () => log(`❌ Notification ${i} ERROR`);
+                    notification.onclick = () => {
+                        log(`👆 Notification ${i} CLICKED`);
+                        window.focus();
+                        notification.close();
+                    };
+                }, i * 1000);
+            }
+        }
+
+        // Track visibility changes
+        document.addEventListener('visibilitychange', () => {
+            log(`👁️ Tab visibility changed to: ${document.visibilityState}`);
+        });
+
+        // Initialize
+        window.onload = () => {
+            log('🚀 Page loaded');
+            log(`📱 Browser: ${navigator.userAgent.split(' ').pop()}`);
+            log(`🔔 Notification support: ${'Notification' in window ? 'YES' : 'NO'}`);
+            updateStatus();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+name: purta_i_net
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+6
+
+environment:
+  sdk: '>=3.4.3 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # THIS IS THE REQUIRED SDK DEPENDENCY FOR LOCALIZATION
+  flutter_localizations:
+    sdk: flutter
+
+  fluttertoast: ^9.0.0
+  flutter_html: ^3.0.0-beta.2
+  shared_preferences: ^2.5.3
+  permission_handler: ^11.3.1
+  provider: ^6.1.5
+  dio: ^5.7.0
+  dio_cookie_manager: ^3.1.1
+  cookie_jar: ^4.0.8
+  http: ^1.3.0
+  # I HAVE REMOVED THE CONFLICTING flutter_localization PACKAGE
+  cupertino_icons: ^1.0.8
+  responsive_framework: ^1.5.1
+  flutter_local_notifications: ^19.4.0
+  # awesome_notifications: ^0.10.1
+  dropdown_button2: ^2.3.9
+  country_flags: ^3.1.0
+  iconly: ^1.0.1
+  flutter_svg: ^2.2.0
+  material_design_icons_flutter: ^7.0.7296
+  expansion_widget: ^0.1.0
+  syncfusion_flutter_charts: ^29.2.5
+  go_router: ^15.1.2
+  fl_chart: ^1.0.0
+  collection: ^1.18.0
+  timezone: ^0.10.1
+  flutter_timezone: ^4.1.1
+  flutter_layout_grid: ^2.0.7
+  syncfusion_flutter_calendar: ^29.2.5
+  date_picker_timeline: ^1.2.7
+  intl: ^0.20.2  # This is correct and should stay
+  feather_icons: ^1.2.0
+  flutter_animate: ^4.5.2
+  table_calendar: ^3.1.3
+  syncfusion_flutter_datagrid: ^29.2.5
+  magicoon_icons: ^0.0.5
+  flex_color_picker: ^3.6.0
+  google_maps_flutter_web: ^0.5.10
+  google_maps_flutter: ^2.10.0
+  geolocator: ^13.0.2
+  iconsax_plus: ^1.0.0
+  syntax_highlight: ^0.4.0
+  url_strategy: ^0.3.0
+  pdf: ^3.11.1
+  printing: ^5.13.4
+  timeline_tile: ^2.0.0
+
+  super_editor: ^0.3.0-dev.25
+  path: ^1.8.3
+  # For drag-and-drop
+  desktop_drop: ^0.6.0
+  super_drag_and_drop: ^0.9.1
+  universal_html: ^2.2.4
+  flutter_dropzone: ^4.2.1
+  # open_file: ^3.5.10
+  super_clipboard: ^0.9.1
+  pasteboard: ^0.4.0
+  native_context_menu: ^0.2.2+5
+  file_saver: ^0.2.14
+  share_plus: ^11.0.0
+  open_app_file: ^4.0.4
+  web_socket_channel: ^3.0.3
+  flutter_background_service: ^5.0.10
+  flutter_background_service_android: ^6.2.7
+
+  # Remote Packages
+  appflowy_board:
+    git:
+      url: https://github.com/iamtoricool/appflowy-board.git
+      ref: main
+
+  responsive_grid:
+    git: 
+      url: https://github.com/iamtoricool/ResponsiveGrid_Flutter.git
+      ref: master
+  syncfusion_flutter_gauges: ^29.2.5
+  url_launcher: ^6.3.2
+  path_provider: ^2.1.3
+  open_filex: ^4.4.0
+  cached_network_image: ^3.4.1
+  webview_flutter: ^4.7.0
+  app_badger: ^0.0.2
+  google_sign_in: ^6.2.2
+  gal: ^2.3.0
+  image_picker: ^1.2.1
+  file_picker: ^10.3.8
+  image_cropper: ^11.0.0
+  in_app_update: ^4.2.5
+  flutter_contacts: ^1.1.9
+  firebase_core: ^4.4.0
+  firebase_messaging: ^16.1.1
+dependency_overrides: 
+  magicoon_icons:
+    git:
+      url: https://github.com/nhCoder/magicoon_icons.git
+      ref: 1c5e401
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  icons_launcher: ^3.0.0
+
+
+flutter:
+  generate: true
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/images/widget_images/
+    - assets/images/widget_images/banner_images/
+    - assets/images/sidebar_icons/
+    - assets/images/widget_images/dashboard_icon/
+    - assets/images/widget_images/card_images/feature_card/
+    - assets/images/widget_images/sm_icon/
+    - assets/images/widget_images/authentication_images/
+    - assets/images/widget_images/dashboard_overview_icon/
+    - assets/images/widget_images/svg_icons/
+    - assets/images/widget_images/not_found_images/
+    - assets/app_icons/
+    - assets/images/widget_images/dashboard_overview_icon/ecommerce_admin_icons/
+    - assets/images/widget_images/dashboard_overview_icon/ecommerce_admin_icons/category_icons/
+    - assets/images/widget_images/dashboard_overview_icon/influencer_admin_icons/
+    - assets/images/widget_images/dashboard_overview_icon/news_admin_icons/
+    # sidebar_icons
+    - assets/images/sidebar_icons/kanban.svg
+    - assets/images/sidebar_icons/bell.svg
+    # static images
+    - assets/images/static_images/
+    - assets/images/static_images/ai_generated/images/
+    - assets/images/static_images/avatars/person_images/
+    - assets/images/static_images/avatars/placeholder_avatar/
+    - assets/images/static_images/background_images/
+    - assets/images/static_images/icons/crypto_icons/
+    - assets/images/static_images/placeholder_images/random_placeholders/
+    - assets/images/static_images/product_images/
+    #socail icons
+    - assets/images/static_images/icons/social_icons/
+    #country image
+    - assets/images/widget_images/country_image/
+    - assets/images/widget_images/delivery_dashboard_icons/
+    - assets/images/widget_images/dashboard_lms_management_icons/
+
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: fonts/Inter/Inter-Thin.ttf
+          weight: 100
+        - asset: fonts/Inter/Inter-ExtraLight.ttf
+          weight: 200
+        - asset: fonts/Inter/Inter-Light.ttf
+          weight: 300
+        - asset: fonts/Inter/Inter-Regular.ttf
+          weight: 400
+        - asset: fonts/Inter/Inter-Medium.ttf
+          weight: 500
+        - asset: fonts/Inter/Inter-SemiBold.ttf
+          weight: 600
+        - asset: fonts/Inter/Inter-Bold.ttf
+          weight: 700
+        - asset: fonts/Inter/Inter-ExtraBold.ttf
+          weight: 800
+        - asset: fonts/Inter/Inter-Black.ttf
+          weight: 900
+
+    - family: Lora
+      fonts:
+        - asset: fonts/Lora-Regular.ttf
+        - asset: fonts/Lora-Italic.ttf
+          style: italic
+        - asset: fonts/Lora-Bold.ttf
+          weight: 700
+        - asset: fonts/Lora-BoldItalic.ttf
+          weight: 700
+          style: italic
+        - asset: fonts/Lora-Medium.ttf
+          weight: 500
+        
+    - family: Space_Grotesk
+      fonts:
+        - asset: fonts/SpaceGrotesk-Regular.ttf
+        - asset: fonts/SpaceGrotesk-Light.ttf
+          weight: 300
+        - asset: fonts/SpaceGrotesk-Medium.ttf
+          weight: 500
+        - asset: fonts/SpaceGrotesk-Bold.ttf
+          weight: 700
+        - asset: fonts/SpaceGrotesk-SemiBold.ttf
+          weight: 600
+
+    - family: Pacifico
+      fonts:
+        - asset: fonts/Pacifico-Regular.ttf

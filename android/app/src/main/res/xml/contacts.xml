@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContactsSource xmlns:android="http://schemas.android.com/apk/res/android">
+    <ContactsDataKind
+        android:mimeType="vnd.android.cursor.item/name"
+        android:summaryColumn="data1"
+        android:detailColumn="data1" />
+    <ContactsDataKind
+        android:mimeType="vnd.android.cursor.item/phone_v2"
+        android:summaryColumn="data1"
+        android:detailColumn="data1"
+        android:icon="@mipmap/ic_launcher" />
+    <ContactsDataKind
+        android:mimeType="vnd.android.cursor.item/email_v2"
+        android:summaryColumn="data1"
+        android:detailColumn="data1" />
+</ContactsSource>

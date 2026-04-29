@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "400728533152",
+    "project_id": "purta-i-net",
+    "storage_bucket": "purta-i-net.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:400728533152:android:c0a4431837f9dfa54001c5",
+        "android_client_info": {
+          "package_name": "com.mnsp.purtainetapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC5s6hhehdMFUeuc04lVtmnhu1A6I9Lt2w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
